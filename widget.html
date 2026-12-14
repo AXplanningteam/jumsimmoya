@@ -232,6 +232,19 @@
     d.textContent = s == null ? "" : String(s);
     return d.innerHTML;
   }
+  /* 별미 메뉴에만 붙이는 이모지 (한 줄에 최대 1개, 앞에 있는 단어 우선) */
+  var EMOJI = [
+    ["스크램블에그", "🍳"], ["떡볶이", "🍢"], ["돈까스", "🐷"], ["핫도그", "🌭"],
+    ["찐빵", "🥟"], ["만두", "🥟"], ["버거", "🍔"], ["반미", "🥖"],
+    ["피자", "🍕"], ["고구마", "🍠"]
+  ];
+  function deco(s) {
+    var t = s == null ? "" : String(s);
+    for (var i = 0; i < EMOJI.length; i++) {
+      if (t.indexOf(EMOJI[i][0]) !== -1) return EMOJI[i][1] + " " + esc(t);
+    }
+    return esc(t);
+  }
   function msg(text) {
     elBody.innerHTML = '<p class="jsm-msg">' + esc(text) + "</p>";
   }
@@ -289,7 +302,7 @@
       if (!items.length) { msg("등록된 메뉴가 없습니다."); return; }
       var th = "";
       for (var t = 0; t < items.length; t++) {
-        th += '<div class="jsm-side">' + esc(items[t]) + "</div>";
+        th += '<div class="jsm-side">' + deco(items[t]) + "</div>";
       }
       elBody.innerHTML = th;
       return;
@@ -300,10 +313,10 @@
 
     if (!src || !src.main) { msg("등록된 메뉴가 없습니다."); return; }
 
-    var html = '<div class="jsm-main">' + esc(src.main) + "</div>";
+    var html = '<div class="jsm-main">' + deco(src.main) + "</div>";
     var sides = src.sides || [];
     for (var i = 0; i < sides.length; i++) {
-      html += '<div class="jsm-side">' + esc(sides[i]) + "</div>";
+      html += '<div class="jsm-side">' + deco(sides[i]) + "</div>";
     }
     if (meal === "lunch" && day.drink) {
       html += '<div class="jsm-drink">☕ ' + esc(day.drink) + "</div>";
